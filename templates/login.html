@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block login_content %}
+<div class="login-page">
+    <form method="POST" class="login-card">
+        <div class="logo">📚</div>
+        <h1>Libra</h1>
+        <p>Digital Library Management System</p>
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Sign In →</button>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <small>Demo Login: admin / admin123</small>
+    </form>
+</div>
+{% endblock %}
