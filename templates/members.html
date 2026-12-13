@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block heading %}Member Management{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <h3>Register New Member</h3>
+
+    <form method="POST" class="form-grid">
+        <input name="name" placeholder="Member name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+        <button type="submit">+ Register Member</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Registered Members</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for member in members %}
+            <tr>
+                <td>{{ member.id }}</td>
+                <td>{{ member.name }}</td>
+                <td>{{ member.email }}</td>
+                <td>
+                    <a class="delete"
+                       href="{{ url_for('delete_member', id=member.id) }}"
+                       onclick="return confirm('Delete member?')">Delete</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">No members registered.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

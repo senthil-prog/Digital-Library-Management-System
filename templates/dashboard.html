@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <h2>Library Overview</h2>
+        <p>Monitor your library activities in one place.</p>
+    </div>
+    <span>📖 Digital Library</span>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <span>Total Books</span>
+        <h1>{{ books }}</h1>
+        <p>Books registered</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Total Members</span>
+        <h1>{{ members }}</h1>
+        <p>Registered members</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Books Issued</span>
+        <h1>{{ issued }}</h1>
+        <p>Currently borrowed</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Available Copies</span>
+        <h1>{{ available }}</h1>
+        <p>Ready to issue</p>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Recent Transactions</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issue Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in recent %}
+            <tr>
+                <td>{{ item.title }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.issue_date }}</td>
+                <td><span class="badge">{{ item.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">No transactions yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

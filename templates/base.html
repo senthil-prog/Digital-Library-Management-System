@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libra | Digital Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if session.get('admin') %}
+<div class="layout">
+    <aside class="sidebar">
+        <h2>📚 Libra</h2>
+        <p class="subtitle">LIBRARY MANAGEMENT</p>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+            <a href="{{ url_for('books') }}">▤ Books</a>
+            <a href="{{ url_for('members') }}">♙ Members</a>
+            <a href="{{ url_for('transactions') }}">⇄ Issue & Return</a>
+            <a href="{{ url_for('logout') }}">↪ Logout</a>
+        </nav>
+
+        <div class="sidebar-footer">Digital Library System</div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>{% block heading %}Dashboard{% endblock %}</h2>
+                <p>Welcome to your library workspace</p>
+            </div>
+            <div class="admin">👤 Administrator</div>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% else %}
+    {% block login_content %}{% endblock %}
+{% endif %}
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

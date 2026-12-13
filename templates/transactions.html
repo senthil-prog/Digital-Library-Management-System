@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block heading %}Issue & Return{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <h3>Issue a Book</h3>
+
+    <form method="POST" action="{{ url_for('issue') }}" class="form-grid">
+
+        <select name="book_id" required>
+            <option value="">Select Book</option>
+            {% for book in books %}
+            <option value="{{ book.id }}">
+                {{ book.title }} ({{ book.quantity }} available)
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="member_id" required>
+            <option value="">Select Member</option>
+            {% for member in members %}
+            <option value="{{ member.id }}">{{ member.name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Issue Book</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Transaction History</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issue Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for record in records %}
+            <tr>
+                <td>{{ record.id }}</td>
+                <td>{{ record.title }}</td>
+                <td>{{ record.name }}</td>
+                <td>{{ record.issue_date }}</td>
+                <td>{{ record.return_date or '-' }}</td>
+                <td><span class="badge">{{ record.status }}</span></td>
+                <td>
+                    {% if record.status == 'Issued' %}
+                    <a class="return-btn"
+                       href="{{ url_for('return_book', id=record.id) }}">Return</a>
+                    {% else %}
+                    Completed
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">No transactions available.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
