@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">📚 Digital Library</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#books">Books</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <!-- Welcome Section -->
+    <section class="hero">
+        <h1>Welcome to Digital Library</h1>
+        <p>Discover, explore and manage your favourite books.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section class="library-header">
+            <div>
+                <h2>Our Book Collection</h2>
+                <p>Explore the books available in our library.</p>
+            </div>
+
+            <button id="addBookBtn">+ Add New Book</button>
+        </section>
+
+        <!-- Search -->
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by book title or author..."
+        >
+
+        <!-- Add Book Form -->
+        <section id="bookForm" class="book-form hidden">
+
+            <h3>Add a New Book</h3>
+
+            <input type="text" id="bookTitle" placeholder="Book Title">
+
+            <input type="text" id="bookAuthor" placeholder="Author Name">
+
+            <input type="text" id="bookCategory" placeholder="Category">
+
+            <button id="saveBookBtn">Save Book</button>
+            <button id="cancelBookBtn" class="cancel-btn">Cancel</button>
+
+        </section>
+
+        <!-- Books Display -->
+        <section id="books" class="book-grid">
+
+            <!-- Books will be displayed here using JavaScript -->
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Digital Library Management System</p>
+        <p>Project Management with Git</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
